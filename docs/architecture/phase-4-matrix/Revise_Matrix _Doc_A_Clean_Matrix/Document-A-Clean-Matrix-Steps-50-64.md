@@ -174,7 +174,7 @@
 - P4-R780 — Temporary/scratch/spitballing material should have a legitimate place within the Project workflow without necessarily becoming formal Project data immediately — KEEP-Foundation
 - P4-R781 — "Edit Using" belongs primarily in the Workspace/resource interaction layer — KEEP-Foundation
 - P4-R782 — Application suggestions for files should consider file type, available Mac applications, and Project context rather than assuming a single application from an extension — KEEP-Foundation
-- P4-R783 — Dashboard and Workspace should not duplicate each other's responsibilities — KEEP-Foundation
+- P4-R783 — Dashboard and Workspace should not duplicate each other's responsibilities — KEEP-Foundation *Clarified (annotation, 2026-11-30): Kurt's ruling of 2026-11-26 on the Dashboard/Workspace boundary reconciliation (Conflict 2, Option 2B). Showing a ProjectRecord value on both surfaces is not duplication of responsibility: the Dashboard's responsibility is orientation and the Workspace's is work (R774 to R776). The original wording above is unchanged. Evidence: CC_Working_Notes/CC — Dashboard-Workspace Boundary Reconciliation — Evidence and Decision Scope 2026-11-14.md.* *Clarified (annotation, 2026-11-30): Kurt's ruling of 2026-11-26 on the Dashboard/Workspace boundary reconciliation (Conflict 4, Option 4B). This requirement is read as concerning responsibilities, not as forbidding the same AI Progress Estimate from appearing on both surfaces. The original wording above is unchanged. Evidence: CC_Working_Notes/CC — Dashboard-Workspace Boundary Reconciliation — Evidence and Decision Scope 2026-11-14.md.*
 - P4-R784 — Navigation between Dashboard and Workspace should be lightweight and reversible — KEEP-Foundation
 
 ### Category 64 — The Project List

@@ -13,7 +13,7 @@
 - P4-R579 — Dashboard design must prioritize "See first. Read second." — KEEP-Phase4
 - P4-R580 — Dashboard must distinguish Purpose, Description, and Focus — KEEP-Phase4
 - P4-R581 — "Where Things Stand" must be the central operational section — KEEP-Phase4
-- P4-R802 — The Dashboard must automatically display the AI Progress Estimate within its Where Things Stand section when the Dashboard is opened — KEEP-Phase4
+- P4-R802 — The Dashboard must automatically display the AI Progress Estimate within its Where Things Stand section when the Dashboard is opened — KEEP-Phase4 *Clarified (annotation, 2026-11-30): Kurt's ruling of 2026-11-26 on the Dashboard/Workspace boundary reconciliation (Conflict 4, Option 4B). The Dashboard displays the single estimate, explicitly identified as AI-generated and as an estimate (ACP-015 section 4); neither surface computes its own estimate; the derivation method and inputs (Track B) are not decided by this ruling, and ACP-015 section 5 (no fabricated estimate when information is insufficient) remains binding. The original wording above is unchanged. Evidence: CC_Working_Notes/CC — Dashboard-Workspace Boundary Reconciliation — Evidence and Decision Scope 2026-11-14.md.*
 - P4-R582 — Attention must be part of the overall "Where Things Stand" area rather than a subordinate subsection — KEEP-Phase4
 - P4-R583 — Dashboard information should reference underlying CC records rather than duplicate their content — KEEP-Phase4
 - P4-R584 — Dashboard presentation should adapt to relevant project characteristics without changing the underlying common Project model — KEEP-Phase4
