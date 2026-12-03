@@ -144,3 +144,17 @@ Added after review. Most are governing constraints on the design, not Flag featu
 ## 5. Status
 
 Approved by Kurt on 2026-12-02 after independent review by GPT, as the requirements reference and review baseline for the Flags ACP. The approval does not decide a record design, a source or any of the open questions in Section 4. Next: the Flags ACP, drafted against this inventory and independently reviewed; the Where Left Off ACP follows.
+
+## Addendum (2026-12-03): unnumbered cross-category foundations
+
+Found when the generated Matrix reference was built (`docs/indexes/matrix-reference/`). They are unnumbered Foundation statements in the Cross-Category Architectural Foundations sections of Matrix A. Each is a governing constraint consistent with the conclusions above; none changes a finding. Exact wording is in the Matrix files and the topic pages.
+
+- (Cross-Cat 22-28) AI is a participant, not the owner: it may read, contribute, suggest, and raise Flags within defined authority; governance remains human-controlled.
+- (Cross-Cat 36-42) Observation vs. Governance: AI and automation can observe, identify, recommend, and surface conditions without automatically changing authoritative Project state.
+- (Cross-Cat 36-42) Authority follows the Actor: every AI, Agent or automation action operates within explicitly defined authority.
+- (Cross-Cat 36-42) Honest Failure: unavailable resources, integrations and permissions must not be represented as empty results or silently ignored.
+- (Cross-Cat 36-42) Surface vs. Artifact: Attention and Notifications are surfaces pointing to underlying records and should not duplicate those records.
+- (Cross-Cat 15-21) CC maintains the map (project information, relationships, notes, decisions, Flags, history, retrieval); external tools maintain the artifacts themselves.
+- (Cross-Cat 50-64) Provenance distinguishes Fact, Interpretation, Recommendation, Human Decision, Action and Result.
+
+The Honest Failure row supports the rule that the Dashboard and Workspace must not present "no active Flags" unless the source was read and found none (ACP-018 draft, D-7).

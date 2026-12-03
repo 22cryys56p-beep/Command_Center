@@ -2,7 +2,7 @@
 type: file-index
 status: living document — update immediately, in the same pass, whenever an authoritative file is added, renamed, removed, or whenever CC_Working_Notes/ changes materially
 date: 2026-10-06
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 ---
 
 # Command Center — Repository File Index
@@ -76,6 +76,18 @@ Reading is not the same as applying. Before introducing a new concept, status, f
 - **Document D — Open Items:** `Revise_Matrix _Doc_D_Open_Items/Document-D-Open-Items-Steps-{same ranges}.md`
 
 Documents B, C, and D are small (about 9,000 tokens together, against about 25,000 for Document A) and are read in full every session. Document A is read by topic, using the lookup below. Each row is an entry point: the actual content of a category decides what applies, and a topic that crosses categories must be searched across Document A, not read from the lookup alone.
+
+### Generated Matrix reference (derived)
+
+Generated from Matrix Documents A to D by `scripts/build-matrix-reference.mjs`. Derived and never authoritative: the Matrix files hold the wording. It gives every Document A requirement with its exact wording and tier (marking those annotated by a ruling), the deferred, removed and open items by category, and topic pages that gather the exact wording on one subject. Rebuild with `node scripts/build-matrix-reference.mjs` whenever a Matrix document changes, and check with `node scripts/build-matrix-reference.mjs --check`.
+
+- `docs/indexes/matrix-reference/CC_Matrix A Reference Index.md`
+- `docs/indexes/matrix-reference/CC_Matrix BCD Items by Category.md`
+- `docs/indexes/matrix-reference/CC_Matrix Topic - Flags and Blockers.md`
+- `docs/indexes/matrix-reference/CC_Matrix Topic - Where Left Off and Re-entry.md`
+- `docs/indexes/matrix-reference/CC_Matrix Topic - AI Authority Access and Provenance.md`
+- `docs/indexes/matrix-reference/CC_Matrix Topic - Dashboard and Workspace Boundary.md`
+- `scripts/build-matrix-reference.mjs` and `scripts/matrix-reference-topics.json` (the generator and its topic definitions)
 
 ### Topic lookup for Document A
 

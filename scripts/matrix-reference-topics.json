@@ -1,0 +1,69 @@
+{
+  "topics": [
+    {
+      "slug": "flags-and-blockers",
+      "title": "Flags and Blockers",
+      "fileTitle": "Flags and Blockers",
+      "inventory": "CC_Working_Notes/CC - Flags Requirements Inventory 2026-12-02.md",
+      "intro": "Everything Matrix A says about Flags and their relation to Blockers: the concept, raising, classification and disposition, history, presentation, the object model, access and authority, and the surfaces built over Flags.",
+      "groups": [
+        {"name": "The concept and its separation from Blockers", "items": [109,110,111,112,113,115,116,258,259,260,264,310,512,516]},
+        {"name": "Raising a Flag and the role of AI", "items": [118,180,200,204,209,261,361,386,500,540,541,542,543,{"contains":"AI is a participant, not the owner"},{"contains":"^Observation vs"}]},
+        {"name": "Classification, reclassification and disposition", "items": [117,119,120,121,181,262,263,265,362,514,515,517,544]},
+        {"name": "History and provenance", "items": [182,183,184,266,391,449,547,549,553,598,599,600,601,603,604,605,606,608,745,746,747,748,749,750,753,754,755,{"contains":"^AI provenance should be preserved"},{"contains":"^Provenance distinguishes"}]},
+        {"name": "Presentation and visibility", "items": [114,150,151,222,267,268,321,513,587,788,{"contains":"^Active Flags must remain"}]},
+        {"name": "Object model, storage and relationships", "items": [312,315,489,499,531,532,535,570,624,637,658,659,660,668,669,{"contains":"^CC maintains the map"}]},
+        {"name": "Access, authority and scope of AI and Agents", "items": [199,210,249,358,373,374,375,558,559,583,586,588,697,699,703,736,739,741,742,743,775,776,{"contains":"^Authorized AI systems should be able to access"}]},
+        {"name": "Attention, Notifications and Cutoffs (surfaces over Flags)", "items": [510,511,518,519,560,562,582,645,666,756,757,760,761,762,763]}
+      ],
+      "others": {"sections": ["4","19","36","51"], "regex": "flag|blocker|attention|reclassif"}
+    },
+    {
+      "slug": "where-left-off-and-re-entry",
+      "title": "Where Left Off and Re-entry",
+      "fileTitle": "Where Left Off and Re-entry",
+      "inventory": "CC_Working_Notes/CC - Where Left Off Requirements Inventory 2026-12-02.md",
+      "intro": "Everything Matrix A says about Where Left Off and project re-entry: the concept, persistent project state, recording by AI and humans, Next Action and Tasks, Handover records, AI briefings, Threads, presentation, and the object model.",
+      "groups": [
+        {"name": "What Where Left Off is, and where the Matrix places it", "items": [135,164,185,309,323,765,766,775,{"contains":"Project Re-entry"},{"contains":"Where was I"}]},
+        {"name": "Persistent Project State and re-entry context", "items": [188,191,383,384,385,388,389,390,413,767,773]},
+        {"name": "Recording Where Left Off: AI and human", "items": [200,201,249,359,360,366,376,377,386,387,542]},
+        {"name": "Next Action and Tasks", "items": [108,483,484,485,665,{"contains":"^Task \u2192"}]},
+        {"name": "Handover records", "items": [407,408,409,410,411,412,414,415,416,417,421,422,423,424,426,427,428,429,430,431,432,435,619,751,752,{"contains":"^Handover is a traceable artifact"}]},
+        {"name": "AI briefings and adaptive re-entry depth", "items": [768,769,770]},
+        {"name": "Threads", "items": [393,394,395,396,397,398,400,401,402,403,405,594,771,772]},
+        {"name": "Presentation", "items": [150,151,322,587]},
+        {"name": "Object model and storage", "items": [304,305,306,312,313,314,315,347,348,349,350,351,352,353,354,355,367,368,531,532,535,658,659,669]},
+        {"name": "Cross-cutting authority, access, attribution, history and provenance", "items": [117,209,210,363,365,540,541,543,544,547,553,598,599,600,603,604,605,606,608,697,699,703,736,739,741,742,743,745,746,747,748,749,753,754]}
+      ],
+      "others": {"sections": ["11","24","28","62","4"], "regex": "handover|re-entry|left off|session|state|thread|next action"}
+    },
+    {
+      "slug": "ai-authority-access-provenance",
+      "title": "AI Authority, Access and Provenance",
+      "fileTitle": "AI Authority Access and Provenance",
+      "intro": "The accepted framework for what AI and Agents may read, propose, update and execute, who holds governance authority, how AI contributions are attributed, and how history and provenance are kept.",
+      "groups": [
+        {"name": "AI operational maintenance and editing permissions", "items": [{"from":199,"to":210},{"from":247,"to":257}]},
+        {"name": "AI participation, access and Agents", "items": [{"from":358,"to":377}]},
+        {"name": "AI authority levels and attribution", "items": [{"from":540,"to":549},{"from":558,"to":559}]},
+        {"name": "History and provenance", "items": [{"from":598,"to":608},{"from":745,"to":755},{"contains":"^AI provenance should be preserved"},{"contains":"^Provenance distinguishes"},{"contains":"^Search preserves provenance"}]},
+        {"name": "Access scope and human authority", "items": [{"from":697,"to":703},{"from":736,"to":743},{"contains":"^AI is a participant, not the owner"},{"contains":"^Observation vs"},{"contains":"^Authorized AI systems should be able to access"}]}
+      ],
+      "others": {"sections": ["18","27","11","59"], "regex": "ai |agent|provenance|authority"}
+    },
+    {
+      "slug": "dashboard-and-workspace-boundary",
+      "title": "Dashboard and Workspace Boundary",
+      "fileTitle": "Dashboard and Workspace Boundary",
+      "intro": "Everything Matrix A says about the Project Dashboard, the Project Workspace and the boundary between them, including the requirements annotated by Kurt's reconciliation rulings of 2026-11-15, 2026-11-16 and 2026-11-26.",
+      "groups": [
+        {"name": "Selecting a project, the Workspace and leaving it (Categories 8 and 9)", "items": [{"from":149,"to":164}]},
+        {"name": "Project Workspace (Category 24)", "items": [{"from":316,"to":327}]},
+        {"name": "Project Dashboard and drill-down (Categories 43 and 44)", "items": [{"from":578,"to":597},{"from":796,"to":802}]},
+        {"name": "Dashboard, Workspace and Project List (Categories 50, 63, 64)", "items": [{"from":655,"to":656},{"from":766,"to":766},{"from":774,"to":784},{"contains":"Dashboard|Workspace"}]}
+      ],
+      "others": {"sections": ["8","9","24","43","44","50","63","64"]}
+    }
+  ]
+}
