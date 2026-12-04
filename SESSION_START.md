@@ -172,6 +172,12 @@ If other authoritative artifacts are affected by the ACP, those artifacts must b
 
 Adding, renaming, or removing any authoritative file (an ACP, a WP specification, an implementation note, a Matrix document, or a source file) requires updating `docs/indexes/CC_Repository File Index.md` in the same synchronization pass as the file's own change — not as a deferred follow-up. This index exists specifically so a fresh collaborator never has to rediscover the repository's structure from scratch; letting it drift out of date defeats its purpose.
 
+### Matrix reference maintenance and use
+
+**Rebuild.** Whenever any Matrix document (A to D) or `scripts/matrix-reference-topics.json` changes, regenerate the Matrix reference with `node scripts/build-matrix-reference.mjs`, confirm with `node scripts/build-matrix-reference.mjs --check`, and commit the regenerated files in `docs/indexes/matrix-reference/` in the same synchronization pass. They are derived and never authoritative; the Matrix files hold the wording.
+
+**Use.** An architectural review or specification starts from the relevant topic page (or the catalog), then searches beyond that topic's grouping for related requirements. It verifies every requirement it relies on against the exact Matrix row and any annotation, and checks the relevant Document B, C and D items for that category before recommending a design.
+
 ### Portfolio Map maintenance
 
 The root-level `Portfolio Map.canvas` is maintained in the same synchronization pass as `SESSION_START.md` and the indexes (Project Owner instruction, 2026-11-21). AI collaborators use it as a quick reference to find documents and see where work stands.
