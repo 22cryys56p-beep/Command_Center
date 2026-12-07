@@ -2,7 +2,7 @@
 type: file-index
 status: living document — update immediately, in the same pass, whenever an authoritative file is added, renamed, removed, or whenever CC_Working_Notes/ changes materially
 date: 2026-10-06
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 ---
 
 # Command Center — Repository File Index
@@ -59,6 +59,7 @@ Reading is not the same as applying. Before introducing a new concept, status, f
 - `CC_Phase 4_WP14 Obsidian ProjectRecordProvider Specification.md`
 - `CC_Phase 4_WP15 Dashboard Implementation Specification.md`
 - `CC_Phase 4_WP16 Dashboard Core-Content Specification.md`
+- `CC_Phase 4_WP17 Project Workspace Specification.md`
 
 ## 5. Implementation notes & verification protocols
 
@@ -128,6 +129,7 @@ Context and evidence trail — **not automatically authoritative**. Check before
 - `CC — Near-Term Roadmap 2026-11-12.md`
 - `CC - Flags Requirements Inventory 2026-12-02.md`
 - `CC - Flags and Where Left Off Source Evidence and Decision Scope 2026-12-02.md`
+- `CC - Implementation Sequence 2026-12-06.md`
 - `CC - Project Workspace Specification Scope 2026-12-01.md`
 - `CC - Where Left Off Requirements Inventory 2026-12-02.md`
 - `CC_Phase 4_New Project Intake and Data Model — Candidate Design Notes.md`

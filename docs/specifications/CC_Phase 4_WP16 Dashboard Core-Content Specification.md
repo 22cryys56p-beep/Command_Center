@@ -45,6 +45,8 @@ The approved scope document is the boundary of this specification. Where this do
 
 The Dashboard receives the active `project_id` from `NavigationState` and obtains its result from the injected resolver, exactly as WP15 §1–§2 define. `DashboardView`'s constructor, the resolver contract, and `CommandCenterView`'s wiring do not change. Only the `resolved` and `invalid` rendering branches change.
 
+*(Annotation per WP17, accepted 2026-12-06: WP17 Section 2.3 gives `DashboardView`'s constructor a fourth parameter, the `onOpenWorkspace` callback, and Section 2.4 records the amendment. The statement above is preserved as the historical record.)*
+
 ## 2. Resolved presentation
 
 ### 2.1 Content model by status tier
@@ -93,6 +95,8 @@ The Dashboard is a view of the record. It writes nothing under any circumstance,
 
 ### 2.7 Interaction
 
+*(Annotation per WP17, accepted 2026-12-06: WP17 Sections 2.1 to 2.4 specify the Dashboard-to-Workspace action (R589) and amend this section as follows. A Dashboard-to-Workspace action now exists. `DashboardView` still calls no `NavigationController` action method and still reads `getState()`; it additionally invokes an injected `onOpenWorkspace` callback only on the user's activation of one control. Resolved record content remains non-interactive, that control is the single exception, and the orientation controls, including `Top`, are unaffected. Navigation to Workspace sections (R587) remains prohibited. The original text below is preserved as the historical record.)*
+
 WP15 §3.6's five constraints (the consolidated result of the P1–P6 decision group) apply to the resolved state unchanged: presentation never causes a navigation-state change, content-driven navigation remains prohibited, `Top` remains unconditionally available through the orientation bar, and no resolution history is remembered. Additionally:
 
 - Resolved content is non-interactive. It offers no navigation to Workspace sections, Sources, Threads, Decisions, Tasks, History, or any other section (R587 is deferred), and no Dashboard-to-Workspace action (R589 is deferred).
@@ -134,7 +138,7 @@ This requires no change to `ResolutionResult`. The validator reports tier-field 
 |---|---|
 | R582 Attention | Deferred. No Attention concept or data exists in `ProjectRecord`. Nothing substitutes for it. |
 | R587 navigation | Deferred; conflicts on its face with Phase 3's navigation-hub rule; destinations do not exist. |
-| R589 Dashboard-to-Workspace action | Deferred to the Workspace work and the WP12 Slice 9B disposition. |
+| R589 Dashboard-to-Workspace action | Deferred to the Workspace work and the WP12 Slice 9B disposition. *(Annotation per WP17, accepted 2026-12-06: specified by WP17 Sections 2.1 to 2.3.)* |
 | R802 AI Progress Estimate | Deferred to Track B. No placeholder. Remains an outstanding requirement. |
 | R584, non-status characteristics | Deferred; no `ProjectRecord` field encodes them. Status-based adaptation is satisfied by §2.1–§2.2. |
 | R586, AI-maintained side | Deferred with Track B. The Kurt-controlled record-field side is covered by §2. |
