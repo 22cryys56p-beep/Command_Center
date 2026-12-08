@@ -2,7 +2,7 @@
 type: file-index
 status: living document — update immediately, in the same pass, whenever an authoritative file is added, renamed, removed, or whenever CC_Working_Notes/ changes materially
 date: 2026-10-06
-last_updated: 2026-12-07
+last_updated: 2026-12-08
 ---
 
 # Command Center — Repository File Index
@@ -127,6 +127,7 @@ Context and evidence trail — **not automatically authoritative**. Check before
 - `CC — Dashboard-Workspace Boundary Reconciliation — Evidence and Decision Scope 2026-11-14.md`
 - `CC — Near-Term Roadmap 2026-10-02.md`
 - `CC — Near-Term Roadmap 2026-11-12.md`
+- `CC - Flags Provider Specification Scope 2026-12-08.md`
 - `CC - Flags Requirements Inventory 2026-12-02.md`
 - `CC - Flags and Where Left Off Source Evidence and Decision Scope 2026-12-02.md`
 - `CC - Implementation Sequence 2026-12-06.md`
