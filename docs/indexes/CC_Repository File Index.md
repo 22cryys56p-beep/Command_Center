@@ -60,6 +60,7 @@ Reading is not the same as applying. Before introducing a new concept, status, f
 - `CC_Phase 4_WP15 Dashboard Implementation Specification.md`
 - `CC_Phase 4_WP16 Dashboard Core-Content Specification.md`
 - `CC_Phase 4_WP17 Project Workspace Specification.md`
+- `CC_Phase 4_WP18 Flags Provider Specification.md`
 
 ## 5. Implementation notes & verification protocols
 
