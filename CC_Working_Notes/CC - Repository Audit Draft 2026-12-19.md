@@ -39,7 +39,7 @@ baseline: Command_Center main at commit 491f021, compared with the Codex audit o
 - `node scripts/build-matrix-reference.mjs --check`: up to date (6 reference files).
 - `Portfolio Map.canvas`: 31 cards, 30 connections; every link in the Map resolves.
 - `docs/indexes/CC_Repository File Index.md` names every Markdown document under `docs/` and `CC_Working_Notes/`, except that it covers the Matrix folders by folder and the generated Matrix reference separately.
-- `SESSION_START.md`, the Master Implementation Index and the Map agree on the status of WP17 and WP18.
+- The current WP17 and WP18 entries in `SESSION_START.md`, the Master Implementation Index and the Map agree. The Master Implementation Index nevertheless contained a stale outstanding-items passage about WP17 (Finding 1).
 
 ## 5. Reconciliation with the Near-Term Roadmap of 2026-11-12
 | Step | Status | Evidence |
@@ -53,7 +53,7 @@ baseline: Command_Center main at commit 491f021, compared with the Codex audit o
 | 7. Future capability tracks | Future | Ideas, Sources, Threads, Decisions, Tasks, History, Search, broader AI/agent capability and durable Blockers remain outside the code. Flags and Where Left Off were added as immediate prerequisites of WP17. |
 
 ## 6. Remaining work and what blocks it
-- **WP18 runtime checks (Kurt):** section positions with 0-based lines; `vault.cachedRead()` behavior and failed reads; leading blank lines before the opening delimiter. WP18 implementation cannot begin until these are done.
+- **WP18 runtime checks (Kurt), as at the audited commit:** section positions with 0-based lines; `vault.cachedRead()` behavior and failed reads; leading blank lines before the opening delimiter. These were completed on 2026-12-19 (Section 9).
 - **WP18 implementation:** four new files and tests, specified.
 - **WP19 (Where Left Off provider):** no scope note and no specification yet; independent of WP18.
 - **Track B:** unresolved; gates WP17 implementation only.
@@ -68,13 +68,19 @@ baseline: Command_Center main at commit 491f021, compared with the Codex audit o
 
 **Finding 2 - the Copilot report's test-count discrepancy is not a defect.** It reports "193/193 tests" in the Master Index against "199" in the WP18 specification. The 193 figure is a historical verification line from an earlier Dashboard slice; the entry for the orientation and navigation slice, closed on 2026-11-13 at commit `018a8ac`, records 199 of 199, and 199 is the current count.
 
-**Recorded open edges (not defects).** These are decisions and limits that the accepted records state openly:
+**Recorded open edges (not defects).** These are boundaries the accepted records state openly. The ACPs leave them unsettled; the accepted WP18 specification settles its own behavior (D-5, D-10), and none of those rulings is reopened:
 - ACP-018 does not say whether an Agent or External System source may raise a Flag. WP18 takes the conservative reading (they may not), ruled as D-5.
 - ACP-018 has no event that withdraws a conversion determination, so one recorded in error cannot be backed out inside the record (WP18 D-10).
 - Where AI recommendations about an already accepted Flag are held is left open by ACP-018 and by WP18.
 
 ## 8. Not verified
-- Obsidian runtime behavior (the three WP18 checks).
+- Obsidian runtime behavior at the audited commit; Section 9 records what Kurt's later checks established and what remains unverified.
 - Any implementation of WP18, WP19 or Workspace; none exists.
 - Whether any local, uncommitted changes exist outside Git status.
 - `CommandCenterView` has no automated test; its wiring is verified by type-checking and by use in Obsidian, as the Master Implementation Index already records.
+
+## 9. Evidence added after the audited commit (2026-12-19)
+- **WP18 runtime checks completed (Kurt).** Section positions are 0-based (a frontmatter block is a `yaml` section at line 0; an unclosed one is a `thematicBreak` at line 0). `vault.cachedRead()` returns the raw text of malformed notes with CRLF intact. A blank line before the opening `---` means Obsidian does not see frontmatter; Kurt ruled Option A (a documented limit of the Obsidian adapter). Recorded in WP18 Section 8.
+- **Still not verified at runtime:** a rejected raw read (not reproducible in Obsidian; covered by unit tests with a rejecting fake) and a byte-order mark (not tested in Obsidian; covered by unit tests).
+- **Finding 1 corrected.** The stale WP17 passage in the Master Implementation Index was corrected in the same synchronization pass that recorded these results.
+- **Dependency note.** The Dashboard amendment (R222, R766) does not gate WP17 implementation; WP17 waits for Track B and both providers (WP17 Sections 5.3 and 5.4; Implementation Sequence 2026-12-06). Copilot's sequence placed the amendment before WP17 as a working order, not as a dependency.

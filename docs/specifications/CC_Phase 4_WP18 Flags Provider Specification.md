@@ -2,7 +2,7 @@
 type: implementation-specification
 phase: 4
 work_package: "WP18 - Flags Provider"
-status: Accepted (Kurt, 2026-12-10); D-6 amended (Kurt, 2026-12-12). Accepted as a specification; not implementation-ready: implementation waits for Kurt's completion of the runtime checks of Section 8.
+status: Accepted (Kurt, 2026-12-10); D-6 amended (Kurt, 2026-12-12); runtime checks completed (Kurt, 2026-12-19). Accepted as a specification; implementation has not begun and is no longer blocked on runtime checks.
 date: 2026-12-10
 decision_authority: Kurt
 scope: The Flag record type and validator (host-independent data layer), the read-only Obsidian-backed Flags provider (integration layer) and their automated tests, implementing ACP-018. It does NOT cover any view or navigation, any write path, authorization enforcement, Project History integration, CC Search, Attention, a durable Blocker record, the Where Left Off provider (WP19) or Track B. See Section 0.
@@ -17,7 +17,7 @@ relates_to: WP17 (consumes this provider); WP19 (independent)
 ---
 # WP18 - Flags Provider
 
-**Status: Accepted (Kurt, 2026-12-10)** after four drafting rounds, each independently reviewed by GPT against the repository. Kurt adopted all twelve rulings D-1 to D-12 as recommended (Section 9). Where this document and the scope note disagree, the scope note governs and this document is wrong. D-6 was amended by Kurt on 2026-12-12 after a runtime test showed that Obsidian's metadata cache cannot distinguish a malformed frontmatter block from a note with no frontmatter (Sections 5, 8 and 9). References (D-n) are to those rulings.
+**Status: Accepted (Kurt, 2026-12-10)** after four drafting rounds, each independently reviewed by GPT against the repository. Kurt adopted all twelve rulings D-1 to D-12 as recommended (Section 9). Where this document and the scope note disagree, the scope note governs and this document is wrong. D-6 was amended by Kurt on 2026-12-12 after a runtime test showed that Obsidian's metadata cache cannot distinguish a malformed frontmatter block from a note with no frontmatter (Sections 5, 8 and 9). The runtime checks of Section 8 were completed on 2026-12-19, and Kurt ruled Option A on the one limit they found (the leading-blank-line limit of Section 5). References (D-n) are to those rulings.
 
 ## 0. Scope and readiness
 
@@ -30,7 +30,7 @@ This specification implements ACP-018. It adds a Flag record type with its own v
 2. *Categorical actor restrictions that ACP-018 itself states*: which source kinds may write which events (for example, an AI never accepts a Flag, never records a conversion determination or a Blocker, and writes nothing to an accepted Flag). The validator preserves these, because a record that contradicts the accepted ACP is not a valid Flag record (Section 3).
 3. *Entitlement*: whether a particular human really is the owner, or whether a delegation was genuinely authorized by the owner. This is outside ACP-018 and outside this read-only provider. Neither the validator nor the provider performs it. A record that passes the first two checks is not thereby proved authorized.
 
-**Readiness.** Implementation must not begin until Kurt has completed the runtime checks of Section 8; the rulings settle this specification and do not authorize implementation against an unverified runtime behavior. Nothing here depends on Track B. The provider is not wired to any view in this work package; WP17 and later Dashboard work consume it. Verification is by automated tests (Section 7).
+**Readiness.** The runtime checks of Section 8 were completed on 2026-12-19, so the Obsidian behavior this specification relies on has been observed, not assumed (Section 8 records what was and was not observed). The rulings settle this specification; they do not themselves start implementation. Nothing here depends on Track B. The provider is not wired to any view in this work package; WP17 and later Dashboard work consume it. Verification is by automated tests (Section 7).
 
 ## 1. Files and layout (D-1)
 New files only:
@@ -142,6 +142,8 @@ When cached frontmatter is absent, the provider uses the cached section metadata
 For such a suspect file the provider reads the raw text with `vault.cachedRead()` and examines the leading frontmatter region. An initial UTF-8 BOM is ignored for delimiter detection, and both LF and CRLF line endings are supported. The raw text must begin with an opening `---` delimiter; if it does not, the file is not treated as having frontmatter, so an ordinary horizontal rule is not frontmatter. The region runs from the opening delimiter to the closing `---` delimiter, or to the end of the file if there is none.
 
 The lexical check looks for a top-level `flag_id` key (a line that begins with `flag_id:`, allowing optional single or double quotes around the key). It does not parse, repair or infer a YAML record; `flag_id` in the note body, in nested YAML or in a comment is not a top-level key. If the key is found while the cached frontmatter does not expose it, the file is reported as `unparsed_frontmatter` and the scan is incomplete; the file is not treated as a validated candidate. If the raw frontmatter region contains no top-level `flag_id` key, the file is not a Flag candidate. A file whose cache has neither section signal is not raw-read and is not a Flag candidate. A `yaml` section or `thematicBreak` that begins after line zero does not trigger a raw read.
+
+**Limit of the Obsidian adapter (ruling of 2026-12-19, Option A).** Frontmatter is recognized only where Obsidian recognizes it: the opening `---` must be on the first line of the note. A note whose opening `---` is preceded by anything, including a blank line, is not frontmatter in Obsidian (the observed shape is a `thematicBreak` at line 1 or later and no `yaml` section), so it is not a Flag candidate and is not reported. This is a limit of the adapter, not of the Flag record: another host would follow its own parsing rules, and the host-independent layer is unchanged. The existing project provider behaves the same way.
 
 For an unclosed leading `---` delimiter the region extends to the end of the file, so a top-level-looking `flag_id:` line later in the note may produce a conservative false positive. This is intended: an unreadable-source warning is preferable to silently treating a possible Flag as absent.
 
@@ -295,14 +297,14 @@ Test doubles follow the existing convention (no mocking library): a fake vault w
 20. Read-only and fresh: no mutation of discovered objects; a changed vault state, including a changed raw file, is reflected on the next call; the per-call project memory does not survive between calls.
 21. Events and actors are returned for each Flag and no entitlement is judged.
 
-22. **Suspect-file trigger.** A raw read happens only when the cache has no `frontmatter` and either a `yaml` section or the first section, a `thematicBreak`, begins at line zero. Tested: valid cached frontmatter with `flag_id` (no raw read, normal validation); valid cached frontmatter without `flag_id` (no raw read, not a Flag); no frontmatter and no sections (complete, not a Flag); a `yaml` section or `thematicBreak` beginning after line zero (no raw read); a `yaml` section at line zero (raw read); a first `thematicBreak` at line zero (raw read); a leading `thematicBreak` whose raw text is not a frontmatter delimiter (not treated as frontmatter). Recognized cached Flag records incur no raw read.
+22. **Suspect-file trigger.** A raw read happens only when the cache has no `frontmatter` and either a `yaml` section or the first section, a `thematicBreak`, begins at line zero. Tested: valid cached frontmatter with `flag_id` (no raw read, normal validation); valid cached frontmatter without `flag_id` (no raw read, not a Flag); no frontmatter and no sections (complete, not a Flag); a `yaml` section or `thematicBreak` beginning after line zero (no raw read); a `yaml` section at line zero (raw read); a first `thematicBreak` at line zero (raw read); a leading `thematicBreak` whose raw text is not a frontmatter delimiter (not treated as frontmatter); a note whose opening `---` follows a blank line or other text (a `thematicBreak` at line 1 or later, no `yaml` section): no raw read, not a Flag candidate, scan still complete. Recognized cached Flag records incur no raw read.
 23. **Malformed frontmatter.** Closed but malformed frontmatter containing a top-level `flag_id` yields `complete: false` with `unparsed_frontmatter` and the path; closed but malformed frontmatter without `flag_id` is not a Flag and does not make the scan incomplete; an unclosed leading `---` with a top-level `flag_id` later in the file yields `unparsed_frontmatter` (the accepted conservative false positive); a quoted `flag_id` key is recognized; `flag_id` in the note body, in nested YAML or in a comment is not; CRLF and an initial UTF-8 BOM are handled; a named lookup while such a file exists returns `unreadable`, never `missing`.
 24. **Failed reads.** A raw read that rejects yields `complete: false` with `raw_read_failed`; a null cache yields `no_metadata_cache`; a `getFileCache` that throws yields `metadata_read_failed`; none is read as an empty source.
 
 **Whole project**
 25. `tsc --noEmit` is clean, the build succeeds, and the existing 199 tests still pass unchanged.
 
-## 8. Runtime findings and remaining checks
+## 8. Runtime findings and checks
 
 **Disproved.** The assumption that an unparseable frontmatter block exposes `frontmatterPosition` without `frontmatter` was tested in a throwaway Obsidian vault on 2026-12-12 and does not hold. Five malformed notes (an unclosed list, an unterminated quoted value, bad indentation, a malformed field before `flag_id`, and a missing closing delimiter) each returned neither `frontmatter` nor `frontmatterPosition` from `getFileCache()`. The cache never returned partial frontmatter for them.
 
@@ -310,12 +312,12 @@ Test doubles follow the existing convention (no mocking library): a fake vault w
 
 **Confirmed.** A just-created file returned null from `getFileCache()` and had a cache a moment later, so the `no_metadata_cache` path is real.
 
-**Remaining runtime checks (Kurt, before implementation).**
-1. The shape of section positions in the installed Obsidian runtime, including that the first line is 0 (`position.start.line`). The typings declare `SectionCache` with a `position` of `Pos` and `Loc.line` as 0-based; the runtime values for the signals above were not printed.
-2. That `vault.cachedRead()` returns the raw text of the malformed test notes, with a failed read producing `raw_read_failed` and never an empty result.
-3. The behavior of leading blank lines before the opening `---`, so that neither a valid nor a malformed frontmatter block is silently misclassified under the discovery rule.
+**Checks completed (Kurt, 2026-12-19).** Eight notes in a throwaway vault: closed but malformed frontmatter, an unclosed block, valid frontmatter, a plain note, a blank line before the opening delimiter (valid and malformed), frontmatter after other text, and a malformed block with Windows line endings.
+1. **Section positions: confirmed.** `position.start.line` is 0-based. A frontmatter block, valid or closed but malformed, appears as a `yaml` section at line 0; an unclosed leading block appears as a `thematicBreak` at line 0.
+2. **Raw reads: confirmed, with one gap.** `vault.cachedRead()` returned the raw text of the malformed notes, including the broken frontmatter, and Windows line endings arrived intact. A rejected read could not be provoked in Obsidian: reading a just-deleted file was served from cache without error. `raw_read_failed` is therefore covered by the Section 7 tests with a fake that rejects, not by a runtime check. A UTF-8 byte-order mark was not tested in Obsidian; the lexical rule for it is covered by the Section 7 tests.
+3. **Leading blank lines: observed, and ruled (Option A).** With a blank line before the opening delimiter, Obsidian does not treat the block as frontmatter, valid or malformed: there is no `yaml` section and the delimiter appears as a `thematicBreak` at line 1. Such a note is not a Flag candidate and is not reported (the limit stated in Section 5). The same holds for a block that follows other text.
 
-The tests of Section 7 cover the lexical rules (CRLF, BOM, quoting, nesting) with test doubles; the runtime checks above confirm the real Obsidian behavior those doubles assume. No view consumes the provider in this work package, so nothing else can be checked at runtime.
+The tests of Section 7 cover the lexical rules (CRLF, BOM, quoting, nesting) with test doubles; the checks above confirmed the real Obsidian behavior those doubles assume. No view consumes the provider in this work package, so nothing else can be checked at runtime.
 
 ## 9. Rulings
 
@@ -336,7 +338,7 @@ Kurt adopted all twelve rulings, exactly as recommended, on 2026-12-10, with no 
 | D-11 | Delegation events are human-only; a non-human `dismissed`, `resolved` or `reopened` requires a recorded, unrevoked delegation for that transition and actor. The record is checked, not the entitlement. ACP-018 does not say in terms who may record a delegation; this follows from owner authority (D-4) and the rule that a delegation is itself recorded. |
 | D-12 | Downgrade origin: `reason` required; `blocker_removed` must match the origin's text and position; `blocker_position` zero-based; `blocker_source` (`converted_flag` or `not_from_flag`) required, with `from_flag_id` required exactly when it is `converted_flag`. The validator checks consistency, not truth. |
 
-**Open boundary.** The rulings settle this specification. They do not authorize implementation against unverified runtime behavior: the three remaining checks of Section 8 must be completed by Kurt before implementation begins. D-1 to D-5 and D-7 to D-12 are unchanged, and no amendment to WP17 or to the approved scope note is needed.
+**Runtime checks.** Completed on 2026-12-19 (Section 8). Kurt ruled Option A on the leading-blank-line limit: the Obsidian adapter recognizes frontmatter only where Obsidian does. D-1 to D-5 and D-7 to D-12 are unchanged, and no amendment to WP17 or to the approved scope note is needed.
 
 ## 10. Notes (non-binding)
 - Example Flag note frontmatter (illustrative):
