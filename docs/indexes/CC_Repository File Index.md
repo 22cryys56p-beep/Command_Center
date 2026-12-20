@@ -134,7 +134,7 @@ Context and evidence trail — **not automatically authoritative**. Check before
 - `CC - Implementation Sequence 2026-12-06.md`
 - `CC - Project Workspace Specification Scope 2026-12-01.md`
 - `CC - Repository Audit Draft 2026-12-19.md`
-- `CC - Roadmap Task List Draft 2026-12-19.md`
+- `CC - Near-Term Roadmap 2026-12-20.md`
 - `CC - Where Left Off Requirements Inventory 2026-12-02.md`
 - `CC_Phase 4_New Project Intake and Data Model — Candidate Design Notes.md`
 - `CC_Phase_4_Gateway_Screen_and_Ongoing_Archived_Distinction.md`

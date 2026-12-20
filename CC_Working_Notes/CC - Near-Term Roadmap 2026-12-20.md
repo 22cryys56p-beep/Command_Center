@@ -1,12 +1,12 @@
 ---
 type: working-note
-status: DRAFT, not authoritative. A summarized task list drawn from the audit of 2026-12-19. Kurt decides whether it becomes the active roadmap; until then the Near-Term Roadmap of 2026-11-12 and the Implementation Sequence of 2026-12-06 stand.
-date: 2026-12-19
+status: Active roadmap. Adopted by Kurt on 2026-12-20 as the roadmap currently worked from; it supersedes the Near-Term Roadmap of 2026-11-12. Its dependencies follow the Implementation Sequence of 2026-12-06 and the accepted specifications.
+date: 2026-12-20 (adopted); first drawn up 2026-12-19
 authority: Kurt (decisions); this note lists tasks and dependencies and makes no ruling
-baseline: Command_Center main at commit 491f021
+baseline: Command_Center main at commit 63018ed
 ---
 
-# Roadmap Task List - Draft 2026-12-19
+# Near-Term Roadmap - 2026-12-20
 
 Sources: `CC - Repository Audit Draft 2026-12-19.md`, `Copilot Audit - Full report 2026-12-19.md` and `CC - Implementation Sequence 2026-12-06.md`. The order below follows the Implementation Sequence note. Items without a dependency between them can run in either order.
 
@@ -39,4 +39,3 @@ Sources: `CC - Repository Audit Draft 2026-12-19.md`, `Copilot Audit - Full repo
 ## Housekeeping
 - Pending decisions for Kurt: the file naming convention draft (four questions); whether to delete `Decisions/Decision Log.md`.
 - Parked: syncing the documentation of CC_AI_Studio and CC_Test_Lab (derived copies).
-- If this list is adopted as the active roadmap, point the Portfolio Map at it.
