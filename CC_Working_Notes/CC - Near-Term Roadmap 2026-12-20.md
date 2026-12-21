@@ -13,9 +13,9 @@ Sources: `CC - Repository Audit Draft 2026-12-19.md`, `Copilot Audit - Full repo
 ## Done
 - **2026-12-19, WP18 Obsidian runtime checks (Kurt).** Section positions are 0-based; `vault.cachedRead()` returns the raw text of malformed notes with CRLF intact; a blank line before the opening `---` means Obsidian does not see frontmatter, documented as a limit of the Obsidian adapter (Option A). A rejected raw read could not be provoked in Obsidian and a byte-order mark was not tested there; both are covered by unit tests in the specification. WP18 implementation is no longer blocked.
 - **2026-12-19, stale WP17 passage in the Master Implementation Index corrected** (it said no WP17 specification existed and gave 2026-12-07 as the acceptance date).
+- **2026-12-20 and 2026-12-21, WP18 implemented** (commits `7fa88d0` and `9361aff`): `src/data/flag-record.ts` and `src/integration/obsidian-flag-provider.ts` with their tests. `tsc --noEmit` is clean, the build succeeds, and 306 of 306 tests pass (the existing 199 plus 107 new). Not wired to any view and not yet exercised in live Obsidian; both belong to the Dashboard and WP17 work.
 
 ## Do now (no dependencies)
-- **WP18 implementation:** `src/data/flag-record.ts`, `src/integration/obsidian-flag-provider.ts` and their tests. Done when `tsc --noEmit` is clean, the build succeeds and the existing 199 tests plus the new tests pass.
 - **WP19 (Where Left Off provider):** write the scope note, then the specification through the usual rounds, rulings and placement. Independent of WP18.
 - **Track B:** start the evidence-first decision on the AI Progress Estimate's derivation method and permitted inputs. It gates WP17 only and may be the longest item.
 

@@ -158,7 +158,9 @@ The actual implementation everything above governs. Always check the live file, 
 
 - `src/main.ts`
 - `src/data/project-record.ts`
+- `src/data/flag-record.ts`
 - `src/integration/obsidian-project-record-provider.ts`
+- `src/integration/obsidian-flag-provider.ts`
 - `src/navigation/orientation.ts`
 - `src/navigation/navigation-controller.ts`
 - `src/navigation/orientation-bar.ts`
