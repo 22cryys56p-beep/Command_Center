@@ -794,3 +794,56 @@ describe("failed reads (test 24)", () => {
     ]);
   });
 });
+
+describe("references and partial data (tests 17 and 21, strengthened)", () => {
+  it("returns refs and the downgrade origin exactly as recorded, without resolving them", async () => {
+    const origin = {
+      kind: "blocker_downgrade",
+      blocker_text: "Waiting on the vendor",
+      blocker_position: 0,
+      reason: "Not a blocker after all",
+      blocker_source: "converted_flag",
+      from_flag_id: "flag-0",
+    };
+    const events = [event("raised", "human", 1, { refs: ["flag-0", "decision-1"] })];
+    const note: FakeNote = { path: "a.md", frontmatter: flagFm("flag-1", "proj-1", events, "active", { flag_origin: origin }) };
+    const { provider } = makeProvider([note]);
+    const result = await provider.getFlagsForProject("proj-1");
+    expect(result.complete).toBe(true);
+    if (result.complete) {
+      const flag = result.active[0];
+      expect(flag.events[0].refs).toEqual(["flag-0", "decision-1"]);
+      expect(flag.origin).toEqual(origin);
+      expect(flag.origin && flag.origin.blocker_source === "converted_flag" && flag.origin.from_flag_id).toBe("flag-0");
+    }
+    // flag-0 does not exist, and a scan does not look for it: only a named lookup can say Missing.
+    expect((await provider.resolveFlag("flag-0")).condition).toBe("missing");
+  });
+
+  it("returns every partial field on an incomplete scan and treats none of them as established", async () => {
+    const { provider } = makeProvider([
+      { path: "new.md", cache: "null" },
+      flagNote("ok.md", "flag-ok"),
+      flagNote("gone.md", "flag-gone", "proj-gone"),
+      { path: "bad.md", frontmatter: { flag_id: "flag-bad" } },
+      flagNote("d1.md", "flag-dup", "proj-1"),
+      flagNote("d2.md", "flag-dup", "proj-2"),
+    ]);
+    const forProject = await provider.getFlagsForProject("proj-1", { includeClosed: true });
+    expect(forProject.complete).toBe(false);
+    if (forProject.complete === false) {
+      expect(forProject.reasons).toEqual([{ reason: "no_metadata_cache", path: "new.md" }]);
+      expect(forProject.partial.project.condition).toBe("resolved");
+      expect(forProject.partial.active.map((f) => f.flag_id)).toEqual(["flag-ok"]);
+      expect(forProject.partial.closed).toEqual([]);
+      expect(forProject.partial.unresolved).toEqual([]);
+      expect(forProject.partial.unattributedCount).toBe(2);
+    }
+    const report = await provider.getFlagReport();
+    expect(report.complete).toBe(false);
+    if (report.complete === false) {
+      expect(report.partial.flags.map((f) => f.flag_id)).toEqual(["flag-ok"]);
+      expect(report.partial.unresolved.map((u) => u.condition).sort()).toEqual(["duplicate", "invalid", "project_unresolved"]);
+    }
+  });
+});

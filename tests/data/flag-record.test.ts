@@ -240,6 +240,10 @@ describe("deriveFlagState (test 3)", () => {
     expect(derive(removed, ORIGIN)).toEqual({ ok: true, state: "active", conditions: [] });
   });
 
+  it("rejects an empty event list", () => {
+    expect(derive([])).toEqual({ ok: false, issues: [{ field: "flag_events", reason: "empty" }] });
+  });
+
   it("stops at the first event that breaks a rule", () => {
     const r = derive([raisedHuman(), ev("accepted", "human", {}, 2), ev("accepted", "human", {}, 3)]);
     expect(r.ok).toBe(false);
@@ -291,6 +295,7 @@ describe("source kinds (test 5)", () => {
   it("allows evidence and recommendation on a proposed Flag from a human or an AI only", () => {
     expect(derive([raisedAi(), ev("evidence", "ai", {}, 2)]).ok).toBe(true);
     expect(derive([raisedAi(), ev("recommendation", "ai", {}, 2)]).ok).toBe(true);
+    expect(derive([raisedAi(), ev("recommendation", "human", {}, 2)]).ok).toBe(true);
     expect(derive([raisedAi(), ev("evidence", "human", {}, 2)]).ok).toBe(true);
     for (const source of ["agent", "external_system"] as SourceKind[]) {
       for (const kind of ["evidence", "recommendation"]) {
@@ -452,11 +457,21 @@ describe("downgrade origin (test 9)", () => {
   });
 
   it("makes blocker_removed with differing text or position, or with no origin, Invalid (origin_mismatch)", () => {
-    for (const extra of [{ blocker_text: "Something else" }, { blocker_position: 3 }]) {
+    const mismatch = (extra: Record<string, unknown>) => {
       const r = derive([raisedHuman(), removed(extra)], ORIGIN);
       expect(r.ok).toBe(false);
-      if (r.ok === false) expect(r.issues[0].reason).toBe("origin_mismatch");
-    }
+      return r.ok === false ? r.issues : [];
+    };
+    expect(mismatch({ blocker_text: "Something else" })).toEqual([
+      { field: "flag_events[1].blocker_text", reason: "origin_mismatch" },
+    ]);
+    expect(mismatch({ blocker_position: 3 })).toEqual([
+      { field: "flag_events[1].blocker_position", reason: "origin_mismatch" },
+    ]);
+    expect(mismatch({ blocker_text: "Something else", blocker_position: 3 })).toEqual([
+      { field: "flag_events[1].blocker_text", reason: "origin_mismatch" },
+      { field: "flag_events[1].blocker_position", reason: "origin_mismatch" },
+    ]);
     const none = derive([raisedHuman(), removed()]);
     expect(none.ok).toBe(false);
     if (none.ok === false) expect(none.issues[0].reason).toBe("origin_mismatch");
@@ -482,7 +497,11 @@ describe("validator properties (test 11)", () => {
     const copy = JSON.parse(JSON.stringify(input));
     const result = validateFlagRecord(input);
     expect(input).toEqual(copy);
-    expect(result.issues.length).toBeGreaterThanOrEqual(3);
+    expect(result.issues).toEqual([
+      { field: "flag_id", reason: "missing" },
+      { field: "flag_title", reason: "empty" },
+      { field: "flag_state", reason: "invalid_enum_value" },
+    ]);
   });
 
   it("reports ambiguous_record when flag_id and project_id are both present", () => {

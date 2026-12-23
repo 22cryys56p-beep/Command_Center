@@ -364,6 +364,9 @@ function checkOrigin(raw: unknown, issues: Issues): FlagOrigin | undefined {
  * sequence is never repaired and no plausible reading is chosen.
  */
 export function deriveFlagState(events: readonly FlagEvent[], origin?: FlagOrigin): DeriveResult {
+  if (events.length === 0) {
+    return { ok: false, issues: [{ field: "flag_events", reason: "empty" }] };
+  }
   const issues: Issues = [];
   const add = (i: number, part: string, reason: FlagIssueReason): void => {
     issues.push({ field: `flag_events[${i}]${part}`, reason });
@@ -470,11 +473,11 @@ export function deriveFlagState(events: readonly FlagEvent[], origin?: FlagOrigi
           add(i, ".kind", "origin_mismatch");
         } else if (state !== "active" || downgradeOutstanding === false) {
           add(i, ".kind", "invalid_transition");
-        } else if (
-          ev.blocker_text !== origin.blocker_text ||
-          ev.blocker_position !== origin.blocker_position
-        ) {
-          add(i, ".blocker_text", "origin_mismatch");
+        } else {
+          if (ev.blocker_text !== origin.blocker_text) add(i, ".blocker_text", "origin_mismatch");
+          if (ev.blocker_position !== origin.blocker_position) {
+            add(i, ".blocker_position", "origin_mismatch");
+          }
         }
         needHuman();
         if (issues.length === before) downgradeOutstanding = false;
