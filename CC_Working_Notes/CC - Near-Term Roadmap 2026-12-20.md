@@ -16,7 +16,7 @@ Sources: `CC - Repository Audit Draft 2026-12-19.md`, `Copilot Audit - Full repo
 - **2026-12-20 and 2026-12-21, WP18 implemented** (commits `7fa88d0` and `9361aff`): `src/data/flag-record.ts` and `src/integration/obsidian-flag-provider.ts` with their tests. `tsc --noEmit` is clean, the build succeeds, and 306 of 306 tests pass (the existing 199 plus 107 new). Not wired to any view and not yet exercised in live Obsidian; both belong to the Dashboard and WP17 work.
 
 ## Do now (no dependencies)
-- **WP19 (Where Left Off provider):** write the scope note, then the specification through the usual rounds, rulings and placement. Independent of WP18.
+- **WP19 (Where Left Off provider):** the scope note was approved by Kurt on 2026-12-24 (`CC - Where Left Off Provider Specification Scope 2026-12-24.md`). Next: the specification through the usual rounds, rulings and placement. Independent of WP18.
 - **Track B:** start the evidence-first decision on the AI Progress Estimate's derivation method and permitted inputs. It gates WP17 only and may be the longest item.
 
 ## Next
